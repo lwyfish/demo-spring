@@ -22,6 +22,9 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
         Object object = doCreateBean(beanName, beanDefinition, args);
         // 设置属性值
         applyPropertyValues(beanName, object, beanDefinition);
+
+        // 添加到单例 bean 缓存
+        addSingleton(beanName, object);
         return object;
     }
 
@@ -40,9 +43,9 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
 
     public void applyPropertyValues(String beanName, Object bean, BeanDefinition beanDefinition) {
         PropertyValues propertyValues = beanDefinition.getPropertyValues();
-        if (propertyValues == null) {
-            return;
-        }
+//        if (propertyValues == null) {
+//            return;
+//        }
         for (PropertyValue propertyValue : propertyValues.getPropertyValueList()) {
 
             String propertyName = propertyValue.getName();

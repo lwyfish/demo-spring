@@ -1,5 +1,8 @@
 import org.example.BeanDefinition;
 import org.example.DefaultListableBeanFactory;
+import org.example.property.BeanReference;
+import org.example.property.PropertyValue;
+import org.example.property.PropertyValues;
 import org.junit.Test;
 
 /**
@@ -15,5 +18,19 @@ public class ApiTest {
         beanFactory.registerBeanDefinition("userService", new BeanDefinition(UserService.class));
         UserService userService = (UserService) beanFactory.getBean("userService");
         userService.sayHello();
+    }
+
+    @Test
+    public void test2() {
+        DefaultListableBeanFactory beanFactory = new DefaultListableBeanFactory();
+        beanFactory.registerBeanDefinition("userDao", new BeanDefinition(UserDao.class));
+
+        PropertyValues propertyValues = new PropertyValues();
+        propertyValues.addPropertyValue(new PropertyValue("uId", "12345"));
+        propertyValues.addPropertyValue(new PropertyValue("userDao", new BeanReference("userDao")));
+
+        beanFactory.registerBeanDefinition("userService", new BeanDefinition(UserService.class, propertyValues));
+        UserService userService = ((UserService) beanFactory.getBean("userService"));
+        userService.queryUserName();
     }
 }

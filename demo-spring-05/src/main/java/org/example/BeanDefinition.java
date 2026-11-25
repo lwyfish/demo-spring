@@ -8,6 +8,7 @@ import org.example.property.PropertyValues;
  **/
 public class BeanDefinition {
     private Class<?> beanClass;
+    // 属性值
     private PropertyValues propertyValues = new PropertyValues();
 
     public BeanDefinition(Class<?> beanClass) {

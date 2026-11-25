@@ -1,5 +1,6 @@
 import org.example.BeanDefinition;
 import org.example.DefaultListableBeanFactory;
+import org.example.XmlBeanDefinitionReader;
 import org.example.property.BeanReference;
 import org.example.property.PropertyValue;
 import org.example.property.PropertyValues;
@@ -32,5 +33,20 @@ public class ApiTest {
         beanFactory.registerBeanDefinition("userService", new BeanDefinition(UserService.class, propertyValues));
         UserService userService = ((UserService) beanFactory.getBean("userService"));
         userService.queryUserName();
+    }
+
+
+    @Test
+    public void test3() {
+        DefaultListableBeanFactory beanFactory = new DefaultListableBeanFactory();
+
+        // 接收beanFactory目的，是为了让xmlBeanDefinitionReader能注册beanDefinition
+        XmlBeanDefinitionReader xmlBeanDefinitionReader = new XmlBeanDefinitionReader(beanFactory);
+
+        xmlBeanDefinitionReader.loadBeanDefinitions("classpath:spring.xml");
+        UserService userService = (UserService) beanFactory.getBean("userService");
+
+        userService.queryUserName();
+
     }
 }

@@ -1,10 +1,17 @@
+import cn.hutool.core.io.IoUtil;
 import org.example.BeanDefinition;
 import org.example.DefaultListableBeanFactory;
 import org.example.XmlBeanDefinitionReader;
 import org.example.property.BeanReference;
 import org.example.property.PropertyValue;
 import org.example.property.PropertyValues;
+import org.example.resource.DefaultResourceLoader;
+import org.example.resource.Resource;
+import org.example.resource.ResourceLoader;
 import org.junit.Test;
+
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * @author lwy
@@ -49,4 +56,15 @@ public class ApiTest {
         userService.queryUserName();
 
     }
+
+    @Test
+    public void test_url() throws IOException {
+        ResourceLoader resourceLoader = new DefaultResourceLoader();
+        // 网络原因可能导致GitHub不能读取，可以放到自己的Gitee仓库。读取后可以从内容中搜索关键字；OLpj9823dZ
+        Resource resource = resourceLoader.getResource("https://my.feishu.cn/wiki/VPm2wqAN3iArL1k8f1vcialengh?fromScene=spaceOverview");
+        InputStream inputStream = resource.getInputStream();
+        String content = IoUtil.readUtf8(inputStream);
+        System.out.println(content);
+    }
+
 }

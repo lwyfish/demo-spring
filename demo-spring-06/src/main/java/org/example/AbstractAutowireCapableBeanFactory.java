@@ -1,6 +1,7 @@
 package org.example;
 
 import cn.hutool.core.bean.BeanUtil;
+import org.example.context.BeanPostProcessor;
 import org.example.instantiate.InstantiationStrategy;
 import org.example.instantiate.SimpleInstantiationStrategy;
 import org.example.property.BeanReference;
@@ -8,6 +9,7 @@ import org.example.property.PropertyValue;
 import org.example.property.PropertyValues;
 
 import java.lang.reflect.Constructor;
+import java.util.List;
 
 /**
  * @author lwy
@@ -22,6 +24,10 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
         Object object = doCreateBean(beanName, beanDefinition, args);
         // 设置属性值
         applyPropertyValues(beanName, object, beanDefinition);
+
+        // 执行 Bean 的初始化方法和 BeanPostProcessor 的前置和后置处理方法
+        object = initializeBean(beanName, object, beanDefinition);
+
 
         // 添加到单例 bean 缓存
         addSingleton(beanName, object);
@@ -57,5 +63,36 @@ public abstract class AbstractAutowireCapableBeanFactory extends AbstractBeanFac
             // 设置属性值
             BeanUtil.setFieldValue(bean, propertyName, value);
         }
+    }
+
+    public Object initializeBean(String beanName, Object bean, BeanDefinition beanDefinition) {
+        // 1. 执行 BeanPostProcessor Before 处理
+        Object wrappedBean = applyBeanPostProcessorsBeforeInitialization(bean, beanName);
+
+        // 2. 执行 Bean 的初始化方法
+        invokeInitMethods(beanName, wrappedBean, beanDefinition);
+
+        // 3. 执行 BeanPostProcessor After 处理
+        bean = applyBeanPostProcessorsAfterInitialization(bean, beanName);
+
+        return bean;
+    }
+
+    public Object applyBeanPostProcessorsBeforeInitialization(Object bean, String beanName) {
+        for (BeanPostProcessor beanPostProcessor : getBeanPostProcessorList()) {
+            bean = beanPostProcessor.postProcessBeforeInitialization(bean, beanName);
+        }
+        return bean;
+    }
+
+    public Object applyBeanPostProcessorsAfterInitialization(Object bean, String beanName) {
+        for (BeanPostProcessor beanPostProcessor : getBeanPostProcessorList()) {
+            bean = beanPostProcessor.postProcessAfterInitialization(bean, beanName);
+        }
+        return bean;
+    }
+
+    public void invokeInitMethods(String beanName, Object bean, BeanDefinition beanDefinition) {
+        // TODO: 2026/11/19 执行 Bean 的初始化方法
     }
 }

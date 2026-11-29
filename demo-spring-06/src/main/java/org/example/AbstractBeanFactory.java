@@ -1,12 +1,21 @@
 package org.example;
 
+import org.example.config.ConfigurableBeanFactory;
+import org.example.context.BeanPostProcessor;
 import org.example.single.DefaultSingletonBeanRegistry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author lwy
  * @date 2026/11/19 15:47
  **/
-public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry implements BeanFactory {
+public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry implements ConfigurableBeanFactory {
+
+
+    private List<BeanPostProcessor> beanPostProcessorList = new ArrayList<>();
+
     @Override
     public Object getBean(String name) {
         return doGetBean(name);
@@ -32,5 +41,13 @@ public abstract class AbstractBeanFactory extends DefaultSingletonBeanRegistry i
 
     abstract Object createBean(String beanName, BeanDefinition beanDefinition, Object... args);
 
+    @Override
+    public void addBeanPostProcessor(BeanPostProcessor beanPostProcessor) {
+        beanPostProcessorList.remove(beanPostProcessor);
+        beanPostProcessorList.add(beanPostProcessor);
+    }
 
+    public List<BeanPostProcessor> getBeanPostProcessorList() {
+        return beanPostProcessorList;
+    }
 }

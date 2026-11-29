@@ -84,4 +84,11 @@ public class XmlBeanDefinitionReader extends AbstractBeanDefinitionReader {
         Resource resource = getResourceLoader().getResource(location);
         loadBeanDefinitions(resource);
     }
+
+    @Override
+    public void loadBeanDefinitions(String... locations) {
+        for (String location : locations) {
+            loadBeanDefinitions(location);
+        }
+    }
 }

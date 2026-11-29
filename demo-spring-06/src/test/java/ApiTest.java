@@ -2,6 +2,7 @@ import cn.hutool.core.io.IoUtil;
 import org.example.BeanDefinition;
 import org.example.DefaultListableBeanFactory;
 import org.example.XmlBeanDefinitionReader;
+import org.example.context.ClassPathXmlApplicationContext;
 import org.example.property.BeanReference;
 import org.example.property.PropertyValue;
 import org.example.property.PropertyValues;
@@ -65,6 +66,16 @@ public class ApiTest {
         InputStream inputStream = resource.getInputStream();
         String content = IoUtil.readUtf8(inputStream);
         System.out.println(content);
+    }
+
+    @Test
+    public void test_spring06() {
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("classpath:spring.xml");
+        context.refresh();
+        UserService userService = (UserService) context.getBean("userService");
+
+        userService.queryUserName();
+
     }
 
 }

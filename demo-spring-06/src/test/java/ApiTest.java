@@ -75,7 +75,16 @@ public class ApiTest {
         UserService userService = (UserService) context.getBean("userService");
 
         userService.queryUserName();
+        userService.getCompany();
+    }
 
+    @Test
+    public void test_spring06_2() {
+        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("classpath:spring.xml");
+        context.refresh();
+        UserService userService = (UserService) context.getBean("userService");
+
+        userService.queryUserName();
     }
 
 }

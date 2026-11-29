@@ -8,4 +8,7 @@
         <property name="userDao" ref="userDao"/>
     </bean>
 
+    <bean id="myBeanFactoryPostProcessor" class="bean.MyBeanFactoryPostProcessor"/>
+    <bean id="myBeanPostProcessor" class="bean.MyBeanPostProcessor"/>
+
 </beans>

@@ -6,6 +6,7 @@ public class UserService {
     private UserDao userDao;
 
     private String uId;
+    private String company;
 
 
     public void sayHello() {
@@ -14,5 +15,9 @@ public class UserService {
 
     public void queryUserName() {
         System.out.println(userDao.queryUserName("10001"));
+    }
+
+    public void getCompany() {
+        System.out.println(this.company);
     }
 }

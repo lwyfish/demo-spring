@@ -1,4 +1,4 @@
-package example;
+package org.example;
 
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.core.util.XmlUtil;

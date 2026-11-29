@@ -1,6 +1,4 @@
-package example.resource;
-
-import org.example.resource.ClassPathResource;
+package org.example.resource;
 
 import java.net.MalformedURLException;
 import java.net.URL;

@@ -1,4 +1,4 @@
-package example;
+package org.example;
 
 import cn.hutool.core.bean.BeanUtil;
 import org.example.instantiate.InstantiationStrategy;

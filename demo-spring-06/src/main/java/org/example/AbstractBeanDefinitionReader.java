@@ -1,6 +1,5 @@
-package example;
+package org.example;
 
-import org.example.BeanDefinitionReader;
 import org.example.resource.DefaultResourceLoader;
 import org.example.resource.ResourceLoader;
 

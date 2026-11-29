@@ -1,6 +1,4 @@
-package example;
-
-import org.example.AbstractAutowireCapableBeanFactory;
+package org.example;
 
 import java.util.HashMap;
 import java.util.Map;

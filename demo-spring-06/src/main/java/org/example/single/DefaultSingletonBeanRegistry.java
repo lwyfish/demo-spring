@@ -1,4 +1,4 @@
-package example.single;
+package org.example.single;
 
 import org.example.single.SingleBeanRegistry;
 

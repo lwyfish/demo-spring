@@ -1,4 +1,4 @@
-package example.instantiate;
+package org.example.instantiate;
 
 import org.example.BeanDefinition;
 

@@ -1,4 +1,4 @@
-package example;
+package org.example;
 
 import org.example.resource.Resource;
 import org.example.resource.ResourceLoader;

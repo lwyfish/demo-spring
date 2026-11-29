@@ -1,4 +1,4 @@
-package example.instantiate;
+package org.example.instantiate;
 
 import net.sf.cglib.proxy.Enhancer;
 import net.sf.cglib.proxy.NoOp;

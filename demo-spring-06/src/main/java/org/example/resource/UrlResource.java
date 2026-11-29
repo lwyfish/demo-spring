@@ -1,4 +1,4 @@
-package example.resource;
+package org.example.resource;
 
 import org.example.resource.Resource;
 

@@ -1,4 +1,4 @@
-package example.property;
+package org.example.property;
 
 import org.example.property.PropertyValue;
 

@@ -1,6 +1,5 @@
-package example;
+package org.example;
 
-import org.example.BeanDefinition;
 import org.example.single.DefaultSingletonBeanRegistry;
 
 /**
